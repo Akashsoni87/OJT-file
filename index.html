@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akash’s Space – My OJT</title>
+<meta name="claude:search" content="Akash’s Space is a personal website for an on-the-job training project. It shows a 45-day daily activity journal for a Research & Knowledge Discovery Agent, plus places to keep notes, quotes, writing, photos and videos. It looks like a clean blue and orange portfolio or digital diary.">
+<style>
+:root{--bg:#f7f6f2;--fg:#1c2340;--mute:#5b6384;--card:#fff;--line:#d9dcea;--blue:#3c50a0;--orange:#d67a36;--chip:#eef0fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162b;--fg:#eceefa;--mute:#a0a8cc;--card:#1b2140;--line:#2f3763;--blue:#8da0ff;--orange:#f0974f;--chip:#242b52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12162b;--fg:#eceefa;--mute:#a0a8cc;--card:#1b2140;--line:#2f3763;--blue:#8da0ff;--orange:#f0974f;--chip:#242b52;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:8px 14px;overflow-x:auto}
+nav b{color:var(--orange);margin-right:auto;white-space:nowrap}
+nav a{color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--chip)}
+button{font:inherit;cursor:pointer}
+.tg{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:99px;padding:4px 10px}
+main{max-width:980px;margin:0 auto;padding:0 18px 60px}
+.hero{padding:56px 0 36px}
+.hero small{color:var(--orange);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:8px 0 12px}
+.hero p{max-width:620px;color:var(--mute);font-size:18px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font-size:26px;color:var(--blue)}
+section{padding:34px 0}
+h2{font-size:26px;margin:0 0 6px}
+h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--orange);margin-top:6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.feat b{color:var(--blue)}
+input[type=text],textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 16px;margin-top:8px}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#10142b}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row input{flex:1;min-width:180px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+.day{color:#fff;background:var(--blue);border-radius:8px;padding:1px 9px;font-size:13px;white-space:nowrap}
+:root[data-theme="dark"] .day,:root:not([data-theme="light"]) .day{color:#10142b}
+details p{margin:8px 0 2px;color:var(--mute)}
+.items{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:12px 14px;display:flex;gap:10px;justify-content:space-between}
+.item q,.item span{white-space:pre-wrap;word-break:break-word}
+.item button{border:0;background:none;color:var(--mute);font-size:18px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+.gal img,.gal video{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+footer{text-align:center;color:var(--mute);padding:24px;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+<b>✦ Akash’s Space</b>
+<a href="#about">Project</a><a href="#journal">Journal</a><a href="#notes">Notes</a><a href="#quotes">Quotes</a><a href="#writing">Writing</a><a href="#gallery">Gallery</a>
+<button class="tg" id="theme" aria-label="Toggle theme">◐</button>
+</nav>
+<main>
+<div class="hero">
+<small>My OJT · On-the-Job Training</small>
+<h1>Hi, I’m Akash.<br>This is my learning space.</h1>
+<p>A B.Tech CSE (AI/ML) student at Quad AI School of Technology, Bengaluru. Here I keep my 45-day OJT journey, my notes, quotes, writing, photos and videos.</p>
+<div class="stats">
+<div class="stat"><b>45</b>days of journal</div>
+<div class="stat"><b>1</b>project built</div>
+<div class="stat"><b>AI/ML</b>my track</div>
+</div>
+</div>
+
+<section id="about">
+<h2>My OJT Project</h2>
+<p class="sub">Research & Knowledge Discovery Agent</p>
+<div class="card">
+<p style="margin-top:0">I did this OJT on my own, step by step. The agent reads documents, searches them by meaning, answers questions with sources and makes short summaries. I always check the AI output myself, because summaries can miss or change important points.</p>
+<div class="grid">
+<div class="feat"><b>Read</b><br>PDF, DOCX and TXT files</div>
+<div class="feat"><b>Search</b><br>Keyword and meaning search with FAISS</div>
+<div class="feat"><b>Summarize</b><br>Short and detailed summaries with Hugging Face</div>
+<div class="feat"><b>Website</b><br>Flask app with upload, search and compare</div>
+</div>
+<p class="hint">Tools: Python · Hugging Face · FAISS · Flask · HTML/CSS/JS · GitHub · claude.ai (AI help)</p>
+</div>
+</section>
+
+<section id="journal">
+<h2>Daily Activity Journal</h2>
+<p class="sub">Tap a day to open what I learned.</p>
+<div class="row"><input type="text" id="q" placeholder="Search the journal… (e.g. search, FAISS, website)"></div>
+<div id="days"></div>
+</section>
+
+<section id="notes">
+<h2>My Notes</h2>
+<p class="sub">Things to remember.</p>
+<div class="card"><textarea id="nin" placeholder="Write a note…"></textarea><button class="btn" id="nadd">Add note</button></div>
+<div class="items" id="nlist" style="margin-top:12px"></div>
+</section>
+
+<section id="quotes">
+<h2>Quotes I Like</h2>
+<p class="sub">Words that keep me going.</p>
+<div class="card"><textarea id="qin" placeholder="Type a quote…"></textarea><input type="text" id="qby" placeholder="Who said it? (optional)" style="margin-top:8px"><button class="btn" id="qadd">Add quote</button></div>
+<div class="items" id="qlist" style="margin-top:12px"></div>
+</section>
+
+<section id="writing">
+<h2>My Writing</h2>
+<p class="sub">My own space to write freely. It saves on this device.</p>
+<div class="card"><input type="text" id="wt" placeholder="Title"><textarea id="wb" style="min-height:200px;margin-top:8px" placeholder="Start writing…"></textarea><div class="hint" id="wst">Saved on this device as you type.</div></div>
+</section>
+
+<section id="gallery">
+<h2>Photos & Videos</h2>
+<p class="sub">Add pictures and videos from your phone or laptop.</p>
+<div class="card"><input type="file" id="fi" accept="image/*,video/*" multiple>
+<div class="hint">Photos and videos you add show for this visit only. Notes, quotes and writing stay saved on this device.</div>
+<div class="gal" id="gal"></div></div>
+</section>
+</main>
+<footer>Made by Akash Soni · Quad AI School of Technology · OJT 2026</footer>
+
+<script>
+var J=[
+["Understanding the project","A big project is easy when I divide it into small parts."],
+["Setting up tools","A separate folder for each project keeps files neat."],
+["Reading text from files","Extracted text is not always clean, so I must check it."],
+["Making keyword search","Keyword search finds exact words only, it misses similar meaning."],
+["Making short summaries","I learned the basics of NLP, and that AI summaries must be checked by me because they can miss or change the important points."],
+["Cleaning the text","Small cleaning steps improve search and summary a lot."],
+["Splitting text into chunks","Chunk size matters. Too small loses meaning, too big is slow."],
+["Learning embeddings","Embeddings help the computer understand meaning, not only words."],
+["Search by meaning","Meaning search finds answers even when the words are different."],
+["Comparing both searches","Keyword search is fast for exact words. Meaning search is better for questions."],
+["Learning vector storage","Saving embeddings saves time on big documents."],
+["Saving document embeddings","I must keep chunk text and its ID together."],
+["Answering questions from documents","An answer is only as good as the chunks found."],
+["Showing sources","Sources also help me check if an answer is wrong."],
+["Testing with 5 PDFs","Testing shows problems I cannot see while coding."],
+["Fixing extraction problems","One method does not work for every PDF."],
+["Adding DOCX and TXT support","A common function for all files makes the code easy."],
+["Adding metadata","Good data organisation is as important as good code."],
+["Extracting keywords","I must check keywords myself, some are not useful."],
+["Half-way review","Regular review keeps me on the right track."],
+["Planning the website","Planning on paper saves time in coding."],
+["Making the HTML page","Clean HTML structure helps in CSS later."],
+["Styling with CSS","Chrome Inspector helps me test CSS live."],
+["Connecting website to Python","Frontend and backend talk through requests."],
+["Search from the website","A good result display makes the project feel complete."],
+["Adding Summary button","I still check every summary because AI can miss points."],
+["Loading messages and errors","Good error messages make a project complete."],
+["Saving search history","Saving small data needs careful file handling."],
+["Making it mobile friendly","Responsive design is important for every website."],
+["Testing with 10 documents","Testing a lot shows the real problems."],
+["Summary length options","Short summary is quick, detailed one keeps more points."],
+["Comparing two documents","Comparing needs good summaries first."],
+["Highlighting important lines","Small UI touches make a tool more useful."],
+["Checking AI output","I must always check AI output before trusting it."],
+["Making it faster","Saving results (caching) makes an app faster."],
+["File safety","Safety and privacy matter in every project."],
+["Cleaning the code","Comments and good names save time later."],
+["Writing README","Explaining in simple words tests how well I understand."],
+["Uploading to GitHub","GitHub shows my work to others."],
+["Trying to host online","Deployment errors teach how my project really runs."],
+["Final testing","I miss small mistakes while building, testing finds them."],
+["Fixing last issues","I test again after every fix."],
+["Making project report","Writing the report showed how much I learned."],
+["Preparing the demo","Practice makes me confident to speak about my work."],
+["Final review","Learning a little every day gives big results. AI helps, but I must check its work."]
+];
+function $(i){return document.getElementById(i)}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+function drawDays(){
+ var q=$("q").value.toLowerCase(),h="";
+ J.forEach(function(r,i){
+  if(q&&(r[0]+" "+r[1]).toLowerCase().indexOf(q)<0)return;
+  h+='<details><summary><span class="day">Day '+(i+1)+'</span>'+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>';
+ });
+ $("days").innerHTML=h||'<p class="sub">No day matches your search.</p>';
+}
+$("q").addEventListener("input",drawDays);drawDays();
+
+function list(key,box,render){
+ var a=load(key,[]);
+ box.innerHTML=a.length?"":'<p class="hint">Nothing here yet. Add your first one above.</p>';
+ a.forEach(function(x,i){
+  var d=document.createElement("div");d.className="item";
+  d.innerHTML=render(x)+'<button title="Delete" aria-label="Delete">×</button>';
+  d.querySelector("button").onclick=function(){a.splice(i,1);save(key,a);list(key,box,render)};
+  box.appendChild(d);
+ });
+}
+var rn=function(x){return "<span>"+esc(x.t)+"</span>"};
+var rq=function(x){return "<q>“"+esc(x.t)+"”"+(x.by?"<br><small>— "+esc(x.by)+"</small>":"")+"</q>"};
+$("nadd").onclick=function(){var t=$("nin").value.trim();if(!t)return;var a=load("notes",[]);a.unshift({t:t});save("notes",a);$("nin").value="";list("notes",$("nlist"),rn)};
+$("qadd").onclick=function(){var t=$("qin").value.trim();if(!t)return;var a=load("quotes",[]);a.unshift({t:t,by:$("qby").value.trim()});save("quotes",a);$("qin").value="";$("qby").value="";list("quotes",$("qlist"),rq)};
+list("notes",$("nlist"),rn);list("quotes",$("qlist"),rq);
+
+var w=load("writing",{t:"",b:""});$("wt").value=w.t;$("wb").value=w.b;
+function sw(){save("writing",{t:$("wt").value,b:$("wb").value});$("wst").textContent="Saved on this device."}
+$("wt").addEventListener("input",sw);$("wb").addEventListener("input",sw);
+
+$("fi").addEventListener("change",function(e){
+ Array.prototype.forEach.call(e.target.files,function(f){
+  var u=URL.createObjectURL(f),el;
+  if(f.type.indexOf("video")==0){el=document.createElement("video");el.controls=true}
+  else{el=document.createElement("img");el.alt=f.name}
+  el.src=u;$("gal").appendChild(el);
+ });
+ e.target.value="";
+});
+
+var root=document.documentElement;
+$("theme").onclick=function(){
+ var dark=root.getAttribute("data-theme")?root.getAttribute("data-theme")=="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+ root.setAttribute("data-theme",dark?"light":"dark");
+};
+</script>
+</body>
+</html>
